@@ -12,7 +12,7 @@ export function VisitSection() {
           <div className="map-road map-road--two" />
           <div className="map-road map-road--three" />
           <div className="map-route" />
-          <div className="map-pin"><span>★</span></div>
+          <div className="map-pin"><span>★︎</span></div>
           <span className="map-label">Waldron Rd</span>
           <span className="map-label map-label--station">Chester Hill</span>
         </div>
@@ -29,7 +29,7 @@ export function VisitSection() {
 
           <div className="visit__actions">
             <a className="button button--primary" href={directionsUrl} target="_blank" rel="noreferrer">
-              Get directions ↗
+              Get directions ↗︎
             </a>
             <a className="button button--secondary" href={`tel:${business.phone.replaceAll(' ', '')}`}>
               Call {business.phone}

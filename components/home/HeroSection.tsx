@@ -17,16 +17,16 @@ export function HeroSection() {
 
           <div className="hero__actions">
             <a className="button button--primary" href="#order">
-              Order online <span aria-hidden="true">↗</span>
+              Order online <span aria-hidden="true">↗︎</span>
             </a>
             <a className="button button--secondary" href="#menu">
-              Explore the menu <span aria-hidden="true">↓</span>
+              Explore the menu <span aria-hidden="true">↓︎</span>
             </a>
           </div>
 
           <div className="hero__trust" aria-label="Restaurant information">
             <span className="trust-chip">
-              <strong>★ {business.googleRating}</strong> Google ·{' '}
+              <strong>★︎ {business.googleRating}</strong> Google ·{' '}
               {business.googleReviewCount} reviews
             </span>
             <span className="trust-chip">● Open late</span>
@@ -46,7 +46,7 @@ export function HeroSection() {
           </div>
           <div className="hero-card__label">
             <strong>Philly Cheese Steak</strong>
-            <span>Must try ★</span>
+            <span>Must try ★︎</span>
           </div>
         </div>
       </div>

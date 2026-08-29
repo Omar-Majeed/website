@@ -43,7 +43,7 @@ export function SauceLab() {
         </div>
 
         <div className="sauce-card" aria-live="polite">
-          <span className="sauce-card__warning">{sauce.heat > 50 ? '⚠ Spicy' : 'Signature sauce'}</span>
+          <span className="sauce-card__warning">{sauce.heat > 50 ? '⚠︎ Spicy' : 'Signature sauce'}</span>
           <p className="sauce-card__eyebrow">Selected sauce</p>
           <h3 className="display">{sauce.name}</h3>
           <p>{sauce.flavour}</p>

@@ -12,7 +12,7 @@ export function SiteHeader() {
         <div className="announcement__track">
           {[0, 1].map((copy) => (
             <div key={copy} aria-hidden={copy === 1}>
-              <span>⚠ Caution: Philly Sauce is spicy</span>
+              <span>⚠︎ Caution: Philly Sauce is spicy</span>
               <span>Open late in Chester Hill</span>
               <span>Dine in · takeaway · delivery</span>
             </div>
@@ -35,7 +35,7 @@ export function SiteHeader() {
           </nav>
 
           <a className="button button--primary" href="#order">
-            Order online <span aria-hidden="true">↗</span>
+            Order online <span aria-hidden="true">↗︎</span>
           </a>
 
           <button
@@ -45,7 +45,7 @@ export function SiteHeader() {
             aria-controls="mobile-menu"
             onClick={() => setOpen((value) => !value)}
           >
-            Menu <span aria-hidden="true">{open ? '×' : '☰'}</span>
+            Menu <span aria-hidden="true">{open ? '×' : '☰︎'}</span>
           </button>
         </div>
 
@@ -55,7 +55,7 @@ export function SiteHeader() {
               <span>0{index + 1}</span>{link.label}
             </a>
           ))}
-          <a href="#order" onClick={() => setOpen(false)}>Order online ↗</a>
+          <a href="#order" onClick={() => setOpen(false)}>Order online ↗︎</a>
         </nav>
       </header>
     </>

@@ -28,7 +28,7 @@ export function SiteFooter() {
             <label htmlFor="footer-email">Email address</label>
             <div>
               <input id="footer-email" type="email" placeholder="you@example.com" />
-              <button type="submit" aria-label="Join the Philliez mailing list">→</button>
+              <button type="submit" aria-label="Join the Philliez mailing list">→︎</button>
             </div>
           </form>
         </div>

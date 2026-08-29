@@ -8,7 +8,7 @@ export function MenuMarquee() {
       <div className="menu-marquee__track display">
         {items.map((category, index) => (
           <span key={`${category}-${index}`}>
-            {category} <b aria-hidden="true">✦</b>
+            {category} <b aria-hidden="true">✦︎</b>
           </span>
         ))}
       </div>

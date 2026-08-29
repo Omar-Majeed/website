@@ -1,12 +1,28 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { featuredProducts } from '@/data/home';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
 export function FeaturedMenu() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const visualRef = useRef<HTMLDivElement>(null);
   const active = featuredProducts[activeIndex];
+
+  const selectProduct = (index: number) => {
+    setActiveIndex(index);
+
+    if (index !== activeIndex && window.matchMedia('(max-width: 900px)').matches) {
+      window.requestAnimationFrame(() => {
+        visualRef.current?.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto'
+            : 'smooth',
+          block: 'start',
+        });
+      });
+    }
+  };
 
   return (
     <section className="featured section" aria-labelledby="featured-title">
@@ -18,14 +34,14 @@ export function FeaturedMenu() {
         />
 
         <div className="featured__layout">
-          <div className="featured__visual">
+          <div className="featured__visual" ref={visualRef}>
             <img
               key={active.name}
               src={active.image}
               style={{ objectPosition: active.imagePosition }}
               alt={`${active.name} from Philliez Chester Hill`}
             />
-            <span className="featured__tag">★ {active.tag}</span>
+            <span className="featured__tag">★︎ {active.tag}</span>
             <div className="featured__price display">{active.price}</div>
           </div>
 
@@ -36,7 +52,7 @@ export function FeaturedMenu() {
             <h3 className="display">{active.name}</h3>
             <p>{active.description}</p>
             <a href="#order" className="text-link">
-              Order this favourite <span aria-hidden="true">↗</span>
+              Order this favourite <span aria-hidden="true">↗︎</span>
             </a>
 
             <div className="featured__selector" role="tablist" aria-label="Featured menu items">
@@ -46,7 +62,7 @@ export function FeaturedMenu() {
                   role="tab"
                   aria-selected={index === activeIndex}
                   className={index === activeIndex ? 'is-active' : ''}
-                  onClick={() => setActiveIndex(index)}
+                  onClick={() => selectProduct(index)}
                   key={product.name}
                 >
                   <span>0{index + 1}</span>

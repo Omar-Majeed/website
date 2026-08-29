@@ -27,7 +27,7 @@
   content: '';
 }
 .featured__layout { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 0.78fr); gap: clamp(3rem, 7vw, 7rem); align-items: center; }
-.featured__visual { position: relative; min-height: 580px; overflow: hidden; border: 3px solid var(--ink); border-radius: 32px; background: var(--charcoal); box-shadow: 18px 18px 0 var(--gold); }
+.featured__visual { position: relative; min-height: 580px; overflow: hidden; border: 3px solid var(--ink); border-radius: 32px; background: var(--charcoal); box-shadow: 18px 18px 0 var(--gold); scroll-margin-top: 110px; }
 .featured__visual::after { position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, rgb(0 0 0 / 74%)); content: ''; }
 .featured__visual img { width: 100%; height: 100%; min-height: 580px; object-fit: contain; background: #252525; animation: product-in 500ms ease both; }
 .featured__tag { position: absolute; z-index: 2; top: 24px; left: 24px; border: 2px solid var(--ink); border-radius: 999px; background: var(--gold); padding: 0.62rem 0.8rem; color: var(--ink); font-size: 0.7rem; font-weight: 950; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -67,8 +67,9 @@
 
 .ranges { background: #f1e9da; }
 .range-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; }
-.range-card { position: relative; min-height: 310px; overflow: hidden; border: 2px solid var(--ink); border-radius: 24px; color: white; box-shadow: 7px 7px 0 var(--ink); transition: transform 220ms ease, box-shadow 220ms ease; }
+.range-card { position: relative; width: 100%; min-height: 310px; overflow: hidden; border: 2px solid var(--ink); border-radius: 24px; background: var(--ink); padding: 0; color: white; box-shadow: 7px 7px 0 var(--ink); cursor: pointer; font: inherit; text-align: left; transition: transform 220ms ease, box-shadow 220ms ease; }
 .range-card:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: 12px 14px 0 var(--red); }
+.range-card:focus-visible { outline: 4px solid var(--red); outline-offset: 5px; }
 .range-card--1, .range-card--4 { grid-column: span 7; }
 .range-card--2, .range-card--3 { grid-column: span 5; }
 .range-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms ease; }
@@ -77,6 +78,27 @@
 .range-card__count { position: absolute; top: 18px; left: 18px; border-radius: 999px; background: var(--gold); padding: 0.5rem 0.7rem; color: var(--ink); font-size: 0.65rem; font-weight: 950; letter-spacing: 0.06em; text-transform: uppercase; }
 .range-card strong { position: absolute; right: 60px; bottom: 18px; left: 20px; font-size: clamp(2rem, 4vw, 4.5rem); line-height: 0.9; }
 .range-card i { position: absolute; right: 18px; bottom: 18px; display: grid; width: 42px; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--red); font-style: normal; font-weight: 900; }
+
+.menu-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  overflow: auto;
+  place-items: center;
+  background: rgb(8 9 12 / 92%);
+  padding: clamp(1rem, 4vw, 3rem);
+  animation: lightbox-in 180ms ease both;
+  backdrop-filter: blur(14px);
+}
+.menu-lightbox__panel { display: flex; width: min(100%, 940px); max-height: 100%; flex-direction: column; border: 2px solid rgb(255 255 255 / 28%); border-radius: 28px; background: var(--ink); padding: clamp(0.8rem, 2vw, 1.3rem); box-shadow: 0 30px 100px rgb(0 0 0 / 70%); }
+.menu-lightbox__header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.25rem 0.25rem 1rem; }
+.menu-lightbox__header span { color: var(--gold); font-size: 0.65rem; font-weight: 950; letter-spacing: 0.13em; text-transform: uppercase; }
+.menu-lightbox__header h3 { margin: 0.25rem 0 0; color: white; font-size: clamp(2rem, 5vw, 4rem); line-height: 0.9; }
+.menu-lightbox__header button { display: grid; width: 46px; flex: 0 0 auto; aspect-ratio: 1; place-items: center; border: 2px solid rgb(255 255 255 / 34%); border-radius: 50%; background: var(--red); color: white; cursor: pointer; font-size: 1.6rem; line-height: 1; }
+.menu-lightbox__header button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.menu-lightbox__media { min-height: 0; overflow: auto; border-radius: 18px; background: #222; }
+.menu-lightbox__media img { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(100dvh - 170px); margin: auto; object-fit: contain; }
 
 .deals { overflow: hidden; background: var(--red); }
 .deals::before { position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent 0 18px, rgb(0 0 0 / 5%) 18px 36px); content: ''; }
@@ -175,6 +197,7 @@
 
 @keyframes product-in { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: scale(1); } }
 @keyframes pulse-ring { 50% { transform: scale(1.06); opacity: 0.65; } }
+@keyframes lightbox-in { from { opacity: 0; } }
 
 @media (max-width: 900px) {
   .featured__layout, .sauce-lab__grid, .deals__grid, .story__grid, .visit__grid { grid-template-columns: 1fr; }
@@ -195,6 +218,10 @@
   .featured__price { font-size: 4rem; }
   .sauce-card { box-shadow: 9px 9px 0 color-mix(in srgb, var(--sauce-accent) 70%, transparent); }
   .range-card { grid-column: 1 / -1; min-height: 280px; }
+  .menu-lightbox { padding: 0; place-items: stretch; }
+  .menu-lightbox__panel { width: 100%; max-height: none; min-height: 100dvh; border: 0; border-radius: 0; padding: 0.8rem; }
+  .menu-lightbox__media { flex: 1; display: grid; place-items: center; }
+  .menu-lightbox__media img { max-height: calc(100dvh - 105px); }
   .deal-ticket { grid-template-columns: 1fr; box-shadow: 8px 8px 0 var(--gold); }
   .deal-ticket__stub { min-height: 120px; border-right: 0; border-bottom: 3px dashed var(--ink); }
   .story__mark { min-height: 340px; }

@@ -20,7 +20,7 @@ export function DealsPreview() {
             <span>Limited-time offer</span>
             <h3 className="display">Something hot is cooking</h3>
             <p>Deals will appear here the moment they go live—without rebuilding the page.</p>
-            <a href="#order" className="text-link">Order from today's menu ↗</a>
+            <a href="#order" className="text-link">Order from today's menu ↗︎</a>
           </div>
         </div>
       </div>

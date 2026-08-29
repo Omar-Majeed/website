@@ -24,7 +24,7 @@ export function ReviewsSection() {
           />
           <div className="reviews__rating">
             <strong className="display">3.9</strong>
-            <span>★★★★★</span>
+            <span>★︎★︎★︎★︎★︎</span>
             <p>672+ Google reviews</p>
           </div>
         </div>
@@ -50,14 +50,14 @@ export function ReviewsSection() {
         </div>
 
         <div className="reviews__controls">
-          <button type="button" onClick={() => move(-1)} aria-label="Previous review">←</button>
+          <button type="button" onClick={() => move(-1)} aria-label="Previous review">←︎</button>
           <div aria-label={`Review ${active + 1} of ${reviews.length}`}>
             {reviews.map((review, index) => (
               <i className={active === index ? 'is-active' : ''} key={review.name} />
             ))}
           </div>
-          <button type="button" onClick={() => move(1)} aria-label="Next review">→</button>
-          <a href={mapsUrl} target="_blank" rel="noreferrer">Read all on Google ↗</a>
+          <button type="button" onClick={() => move(1)} aria-label="Next review">→︎</button>
+          <a href={mapsUrl} target="_blank" rel="noreferrer">Read all on Google ↗︎</a>
         </div>
       </div>
     </section>
