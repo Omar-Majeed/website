@@ -3,7 +3,7 @@ import './globals.css';
 import '@/styles/home-sections.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://philliez-chester-hill.openai.site'),
+  metadataBase: new URL('https://philliez-chester-hill.omar369730.chatgpt.site'),
   title: 'Philliez Chester Hill | American Inspired',
   description:
     'Cheesesteaks, stacked burgers, loaded fries, ribs and hot dogs in Chester Hill.',
