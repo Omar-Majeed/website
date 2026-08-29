@@ -7,6 +7,22 @@ export const metadata: Metadata = {
   title: 'Philliez Chester Hill | American Inspired',
   description:
     'Cheesesteaks, stacked burgers, loaded fries, ribs and hot dogs in Chester Hill.',
+  alternates: {
+    canonical: 'https://philliez.com',
+  },
+  icons: {
+    icon: [
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    shortcut: '/favicon-48x48.png',
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+  manifest: '/manifest.webmanifest',
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     title: 'Philliez Chester Hill | Home of the Philly Cheesesteak',
     description:
@@ -24,6 +40,28 @@ export const metadata: Metadata = {
   },
 };
 
+const restaurantSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  '@id': 'https://philliez.com/#restaurant',
+  name: 'Philliez Chester Hill',
+  url: 'https://philliez.com',
+  logo: 'https://philliez.com/icon-512.png',
+  image: 'https://philliez.com/og.png',
+  telephone: '+61296446661',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '188 Waldron Road',
+    addressLocality: 'Chester Hill',
+    addressRegion: 'NSW',
+    postalCode: '2162',
+    addressCountry: 'AU',
+  },
+  servesCuisine: ['American', 'Fast Food', 'Cheesesteaks', 'Burgers'],
+  menu: 'https://philliez.com/#menu',
+  hasMap: 'https://maps.app.goo.gl/R1x3223ehDxtvvtk8?g_st=iwb',
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -31,7 +69,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantSchema) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
