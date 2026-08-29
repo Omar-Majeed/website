@@ -13,8 +13,8 @@ export const featuredProducts: FeaturedProduct[] = [
     price: '$16',
     description:
       'Steak, grilled green peppers, grilled onions, American cheese and your choice of signature sauce.',
-    image: '/assets/menu/menu-8.jpg',
-    imagePosition: '20% 7%',
+    image: '/assets/products/philly-cheese-steak.jpg',
+    imagePosition: 'center',
     tag: 'The original',
   },
   {
@@ -22,8 +22,8 @@ export const featuredProducts: FeaturedProduct[] = [
     price: '$14',
     description:
       'A cheese-infused double beef patty with pickles, lettuce, diced onions and BBQ.',
-    image: '/assets/menu/menu-9.jpg',
-    imagePosition: '18% 8%',
+    image: '/assets/products/juicy-lucy.jpg',
+    imagePosition: 'center',
     tag: 'Cheese inside',
   },
   {
@@ -31,8 +31,8 @@ export const featuredProducts: FeaturedProduct[] = [
     price: '$14',
     description:
       'French fries loaded with slow-cooked pulled beef brisket, American cheese and rich sauce.',
-    image: '/assets/menu/menu-5.jpg',
-    imagePosition: '77% 77%',
+    image: '/assets/products/pulled-beef-gravy-fries.jpg',
+    imagePosition: 'center',
     tag: 'Loaded',
   },
   {
@@ -40,8 +40,8 @@ export const featuredProducts: FeaturedProduct[] = [
     price: 'From $8',
     description:
       'Five, ten or twenty pieces with your choice of Smoky BBQ, chilli or Philly Special.',
-    image: '/assets/menu/menu-6.jpg',
-    imagePosition: '76% 89%',
+    image: '/assets/products/philly-chicken-ribs.jpg',
+    imagePosition: 'center',
     tag: 'Crowd favourite',
   },
   {
@@ -49,8 +49,8 @@ export const featuredProducts: FeaturedProduct[] = [
     price: 'From $7',
     description:
       'A signature side available in small or large—built for sharing, if you feel generous.',
-    image: '/assets/menu/menu-6.jpg',
-    imagePosition: '20% 58%',
+    image: '/assets/products/magic-mushrooms.jpg',
+    imagePosition: 'center',
     tag: 'Signature side',
   },
 ];

@@ -23,7 +23,7 @@ export function FeaturedMenu() {
               key={active.name}
               src={active.image}
               style={{ objectPosition: active.imagePosition }}
-              alt={`${active.name} shown on the Philliez menu`}
+              alt={`${active.name} from Philliez Chester Hill`}
             />
             <span className="featured__tag">★ {active.tag}</span>
             <div className="featured__price display">{active.price}</div>
