@@ -119,8 +119,8 @@
 .menu-dialog__panel { position: relative; display: grid; width: min(100%, 1000px); height: min(820px, calc(100dvh - clamp(2rem, 8vw, 6rem))); min-height: 0; overflow: hidden; grid-template-columns: minmax(0, 1fr) minmax(360px, 0.82fr); grid-template-rows: minmax(0, 1fr); border: 2px solid rgb(255 255 255 / 30%); border-radius: 32px; background: var(--cream); color: var(--ink); box-shadow: 0 35px 110px rgb(0 0 0 / 70%); }
 .menu-dialog__close { position: absolute; top: 16px; right: 16px; z-index: 5; display: grid; width: 46px; aspect-ratio: 1; place-items: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--red); color: white; cursor: pointer; font-size: 1.5rem; box-shadow: 4px 4px 0 var(--ink); }
 .menu-dialog__close:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; }
-.menu-dialog__media { position: relative; min-height: 560px; overflow: hidden; background: var(--charcoal); }
-.menu-dialog__media img { width: 100%; height: 100%; object-fit: cover; }
+.menu-dialog__media { position: relative; display: grid; min-height: 560px; overflow: hidden; place-items: center; background: radial-gradient(circle at center, #272930 0%, var(--charcoal) 72%); }
+.menu-dialog__media img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .menu-dialog__media > span { position: absolute; top: 20px; left: 20px; max-width: calc(100% - 90px); border: 2px solid var(--ink); border-radius: 999px; background: var(--gold); padding: 0.55rem 0.7rem; font-size: 0.65rem; font-weight: 950; overflow-wrap: anywhere; text-transform: uppercase; }
 .menu-dialog__content { display: flex; min-width: 0; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; flex-direction: column; justify-content: flex-start; padding: clamp(2rem, 5vw, 4rem); scrollbar-gutter: stable; }
 .menu-dialog__panel, .menu-dialog__content { scrollbar-color: var(--red) rgb(17 18 22 / 10%); scrollbar-width: thin; }
