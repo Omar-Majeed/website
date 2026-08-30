@@ -1,23 +1,17 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { menuCategories, menuFilters, type MenuItem, type MenuTag } from '@/data/menu';
+import { useOrder } from '@/features/order/CartProvider';
 import { MenuItemCard } from './MenuItemCard';
-import { MenuItemDialog } from './MenuItemDialog';
 
 export function MenuExplorer() {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'all' | MenuTag>('all');
   const [activeCategory, setActiveCategory] = useState(menuCategories[0].id);
-  const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
-  const lastTrigger = useRef<HTMLButtonElement | null>(null);
+  const { openCustomizer } = useOrder();
   const categoryScroller = useRef<HTMLDivElement | null>(null);
   const categoryButtons = useRef(new Map<string, HTMLButtonElement>());
-
-  const closeItem = useCallback(() => {
-    setSelectedItem(null);
-    window.requestAnimationFrame(() => lastTrigger.current?.focus());
-  }, []);
 
   const visibleCategories = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -83,10 +77,7 @@ export function MenuExplorer() {
     });
   };
 
-  const selectItem = (menuItem: MenuItem, trigger: HTMLButtonElement) => {
-    lastTrigger.current = trigger;
-    setSelectedItem(menuItem);
-  };
+  const selectItem = (menuItem: MenuItem) => openCustomizer(menuItem.id);
 
   return (
     <section className="menu-explorer" id="browse-menu" aria-labelledby="browse-menu-title">
@@ -192,8 +183,6 @@ export function MenuExplorer() {
           <button className="button button--primary" type="button" onClick={() => { setQuery(''); setFilter('all'); }}>Show the full menu</button>
         </div>
       )}
-
-      {selectedItem && <MenuItemDialog item={selectedItem} onClose={closeItem} />}
     </section>
   );
 }

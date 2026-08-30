@@ -1,20 +1,21 @@
 'use client';
 
 import { useState } from 'react';
+import { useOrder } from '@/features/order/CartProvider';
 
 const mains = [
-  { name: 'Philly Cheese Steak', image: '/assets/menu-items/philly-cheese-steak.jpg' },
-  { name: 'Juicy Lucy', image: '/assets/menu-items/juicy-lucy.jpg' },
-  { name: 'Southern Fried Burger', image: '/assets/menu-items/southern-fried-burger.jpg' },
+  { id: 'philly-cheese-steak', name: 'Philly Cheese Steak', image: '/assets/menu-items/philly-cheese-steak.jpg' },
+  { id: 'juicy-lucy', name: 'Juicy Lucy', image: '/assets/menu-items/juicy-lucy.jpg' },
+  { id: 'southern-fried-burger', name: 'Southern Fried Burger', image: '/assets/menu-items/southern-fried-burger.jpg' },
 ];
 const sides = ['Waffle Fries', 'Magic Mushrooms', 'Onion Rings'];
 const sauces = ['Philly Sauce', 'Mac Daddy Sauce', 'Smoky West BBQ'];
-const orderUrl = 'https://www.ubereats.com/au/store/philliez-chester-hill/2-izWMt8WVKqLqY7ojiRoQ';
 
 export function FeedBuilder() {
   const [main, setMain] = useState(0);
   const [side, setSide] = useState(0);
   const [sauce, setSauce] = useState(0);
+  const { openCustomizer } = useOrder();
 
   return (
     <section className="feed-builder section" aria-labelledby="feed-builder-title">
@@ -46,7 +47,7 @@ export function FeedBuilder() {
             <span>Your Philliez pick</span>
             <strong className="display">{mains[main].name}</strong>
             <p>with {sides[side]} + {sauces[sauce]}</p>
-            <a className="button button--primary" href={orderUrl} target="_blank" rel="noreferrer">Order this feed <span aria-hidden="true">↗︎</span></a>
+            <button className="button button--primary" type="button" onClick={() => openCustomizer(mains[main].id)}>Start with this main <span aria-hidden="true">＋</span></button>
           </div>
         </div>
       </div>

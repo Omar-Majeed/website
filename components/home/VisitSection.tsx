@@ -1,8 +1,5 @@
 import { business } from '@/data/site';
 
-const directionsUrl =
-  'https://www.google.com/maps/dir/?api=1&destination=188+Waldron+Rd,+Chester+Hill+NSW+2162';
-
 export function VisitSection() {
   return (
     <section className="visit section" id="visit" aria-labelledby="visit-title">
@@ -28,12 +25,13 @@ export function VisitSection() {
           </div>
 
           <div className="visit__actions">
-            <a className="button button--primary" href={directionsUrl} target="_blank" rel="noreferrer">
+            <a className="button button--primary" href={business.directionsUrl} target="_blank" rel="noreferrer">
               Get directions ↗︎
             </a>
             <a className="button button--secondary" href={`tel:${business.phone.replaceAll(' ', '')}`}>
               Call {business.phone}
             </a>
+            <a className="text-link" href="/visit">See hours and visit details →︎</a>
           </div>
         </div>
       </div>

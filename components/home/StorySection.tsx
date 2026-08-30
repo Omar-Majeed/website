@@ -19,7 +19,7 @@ export function StorySection() {
             <span><b>11</b> menu boards</span>
             <span><b>Open</b> late</span>
           </div>
-          <a className="button button--primary" href="#visit">Meet Philliez</a>
+          <a className="button button--primary" href="/about">Meet Philliez</a>
         </div>
       </div>
     </section>

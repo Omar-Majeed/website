@@ -1,12 +1,16 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { navLinks } from '@/data/site';
+import { formatMoney } from '@/features/order/catalogue';
+import { useOrder } from '@/features/order/CartProvider';
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const { itemCount, subtotalCents, openCart } = useOrder();
 
   return (
     <>
@@ -24,24 +28,24 @@ export function SiteHeader() {
 
       <header className="site-header">
         <div className="site-header__inner shell">
-          <a className="brand" href="/" aria-label="Philliez home">
+          <Link className="brand" href="/" aria-label="Philliez home">
             <img src="/assets/philliez-logo-transparent.png" alt="Philliez" />
-          </a>
+          </Link>
 
           <nav className="desktop-nav" aria-label="Main navigation">
             {navLinks.map((link) => {
               const isActive = link.href === pathname;
               return (
-              <a className={isActive ? 'is-active' : undefined} href={link.href} aria-current={isActive ? 'page' : undefined} key={link.href}>
+              <Link className={isActive ? 'is-active' : undefined} href={link.href} aria-current={isActive ? 'page' : undefined} key={link.href}>
                 {link.label}
-              </a>
+              </Link>
               );
             })}
           </nav>
 
-          <a className="button button--primary" href="/#order">
-            Order online <span aria-hidden="true">↗︎</span>
-          </a>
+          <button className="button button--primary header-cart" type="button" onClick={openCart} aria-label={`Open order cart with ${itemCount} items`}>
+            {itemCount ? <>Cart <span>{itemCount} · {formatMoney(subtotalCents)}</span></> : <>Start order <span aria-hidden="true">＋</span></>}
+          </button>
 
           <button
             className="mobile-menu-button"
@@ -56,11 +60,13 @@ export function SiteHeader() {
 
         <nav className={`mobile-menu${open ? ' is-open' : ''}`} id="mobile-menu" aria-label="Mobile navigation">
           {navLinks.map((link, index) => (
-            <a href={link.href} onClick={() => setOpen(false)} key={link.href}>
+            <Link href={link.href} onClick={() => setOpen(false)} key={link.href}>
               <span>0{index + 1}</span>{link.label}
-            </a>
+            </Link>
           ))}
-          <a href="/#order" onClick={() => setOpen(false)}>Order online ↗︎</a>
+          <button type="button" className="mobile-menu__order" onClick={() => { setOpen(false); openCart(); }}>
+            {itemCount ? `View order · ${formatMoney(subtotalCents)}` : 'Start an order'}
+          </button>
         </nav>
       </header>
     </>

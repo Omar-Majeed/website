@@ -1,4 +1,5 @@
 export type FeaturedProduct = {
+  id: string;
   name: string;
   price: string;
   description: string;
@@ -9,6 +10,7 @@ export type FeaturedProduct = {
 
 export const featuredProducts: FeaturedProduct[] = [
   {
+    id: 'philly-cheese-steak',
     name: 'Philly Cheese Steak',
     price: '$16',
     description:
@@ -18,6 +20,7 @@ export const featuredProducts: FeaturedProduct[] = [
     tag: 'The original',
   },
   {
+    id: 'juicy-lucy',
     name: 'Juicy Lucy',
     price: '$14',
     description:
@@ -27,6 +30,7 @@ export const featuredProducts: FeaturedProduct[] = [
     tag: 'Cheese inside',
   },
   {
+    id: 'pulled-beef-n-gravy-fries',
     name: "Pulled Beef 'N' Gravy Fries",
     price: '$14',
     description:
@@ -36,6 +40,7 @@ export const featuredProducts: FeaturedProduct[] = [
     tag: 'Loaded',
   },
   {
+    id: 'philly-chicken-ribs',
     name: 'Philly Chicken Ribs',
     price: 'From $8',
     description:
@@ -45,6 +50,7 @@ export const featuredProducts: FeaturedProduct[] = [
     tag: 'Crowd favourite',
   },
   {
+    id: 'magic-mushrooms',
     name: 'Magic Mushrooms',
     price: 'From $7',
     description:

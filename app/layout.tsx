@@ -2,6 +2,14 @@ import type { Metadata } from 'next';
 import './globals.css';
 import '@/styles/home-sections.css';
 import '@/styles/menu-page.css';
+import '@/styles/order.css';
+import '@/styles/deals-page.css';
+import '@/styles/brand-pages.css';
+import '@/styles/page-transition.css';
+import { OrderProvider } from '@/features/order/CartProvider';
+import { OrderUI } from '@/features/order/OrderUI';
+import { business } from '@/data/site';
+import { PageTransition } from '@/components/layout/PageTransition';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://philliez-chester-hill.omar369730.chatgpt.site'),
@@ -45,11 +53,11 @@ const restaurantSchema = {
   '@context': 'https://schema.org',
   '@type': 'Restaurant',
   '@id': 'https://philliez.com/#restaurant',
-  name: 'Philliez Chester Hill',
+  name: business.name,
   url: 'https://philliez.com',
   logo: 'https://philliez.com/icon-512.png',
   image: 'https://philliez.com/og.png',
-  telephone: '+61296446661',
+  telephone: business.phone.replaceAll(' ', ''),
   address: {
     '@type': 'PostalAddress',
     streetAddress: '188 Waldron Road',
@@ -60,7 +68,13 @@ const restaurantSchema = {
   },
   servesCuisine: ['American', 'Fast Food', 'Cheesesteaks', 'Burgers'],
   menu: 'https://philliez.com/menu',
-  hasMap: 'https://maps.app.goo.gl/R1x3223ehDxtvvtk8?g_st=iwb',
+  hasMap: business.mapsUrl,
+  openingHoursSpecification: business.hours.map((entry) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: `https://schema.org/${entry.day}`,
+    opens: entry.opens,
+    closes: entry.closes,
+  })),
 };
 
 export default function RootLayout({
@@ -75,7 +89,11 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantSchema) }}
         />
-        {children}
+        <PageTransition />
+        <OrderProvider>
+          {children}
+          <OrderUI />
+        </OrderProvider>
       </body>
     </html>
   );

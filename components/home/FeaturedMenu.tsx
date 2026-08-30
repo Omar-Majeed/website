@@ -3,9 +3,11 @@
 import { useRef, useState } from 'react';
 import { featuredProducts } from '@/data/home';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { useOrder } from '@/features/order/CartProvider';
 
 export function FeaturedMenu() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const { openCustomizer } = useOrder();
   const visualRef = useRef<HTMLDivElement>(null);
   const active = featuredProducts[activeIndex];
 
@@ -51,9 +53,9 @@ export function FeaturedMenu() {
             </p>
             <h3 className="display">{active.name}</h3>
             <p>{active.description}</p>
-            <a href="#order" className="text-link">
-              Order this favourite <span aria-hidden="true">↗︎</span>
-            </a>
+            <button type="button" className="text-link text-link--button" onClick={() => openCustomizer(active.id)}>
+              Add this favourite <span aria-hidden="true">＋</span>
+            </button>
 
             <div className="featured__selector" role="tablist" aria-label="Featured menu items">
               {featuredProducts.map((product, index) => (

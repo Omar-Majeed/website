@@ -16,8 +16,8 @@ export function HeroSection() {
           </p>
 
           <div className="hero__actions">
-            <a className="button button--primary" href="#order">
-              Order online <span aria-hidden="true">↗︎</span>
+            <a className="button button--primary" href="/menu#browse-menu">
+              Start an order <span aria-hidden="true">＋</span>
             </a>
             <a className="button button--secondary" href="#menu">
               Explore the menu <span aria-hidden="true">↓︎</span>

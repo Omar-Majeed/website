@@ -1,4 +1,5 @@
 import { business, navLinks } from '@/data/site';
+import Link from 'next/link';
 
 export function SiteFooter() {
   return (
@@ -11,7 +12,7 @@ export function SiteFooter() {
 
         <div>
           <h2>Explore</h2>
-          {navLinks.map((link) => <a href={link.href} key={link.href}>{link.label}</a>)}
+          {navLinks.map((link) => <Link href={link.href} key={link.href}>{link.label}</Link>)}
         </div>
 
         <div>
