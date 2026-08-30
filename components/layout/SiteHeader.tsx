@@ -1,10 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { navLinks } from '@/data/site';
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <>
@@ -27,14 +29,17 @@ export function SiteHeader() {
           </a>
 
           <nav className="desktop-nav" aria-label="Main navigation">
-            {navLinks.map((link) => (
-              <a href={link.href} key={link.href}>
+            {navLinks.map((link) => {
+              const isActive = link.href === pathname;
+              return (
+              <a className={isActive ? 'is-active' : undefined} href={link.href} aria-current={isActive ? 'page' : undefined} key={link.href}>
                 {link.label}
               </a>
-            ))}
+              );
+            })}
           </nav>
 
-          <a className="button button--primary" href="#order">
+          <a className="button button--primary" href="/#order">
             Order online <span aria-hidden="true">↗︎</span>
           </a>
 
@@ -55,7 +60,7 @@ export function SiteHeader() {
               <span>0{index + 1}</span>{link.label}
             </a>
           ))}
-          <a href="#order" onClick={() => setOpen(false)}>Order online ↗︎</a>
+          <a href="/#order" onClick={() => setOpen(false)}>Order online ↗︎</a>
         </nav>
       </header>
     </>

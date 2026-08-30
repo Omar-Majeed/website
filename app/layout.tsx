@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import '@/styles/home-sections.css';
+import '@/styles/menu-page.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://philliez-chester-hill.omar369730.chatgpt.site'),
@@ -58,7 +59,7 @@ const restaurantSchema = {
     addressCountry: 'AU',
   },
   servesCuisine: ['American', 'Fast Food', 'Cheesesteaks', 'Burgers'],
-  menu: 'https://philliez.com/#menu',
+  menu: 'https://philliez.com/menu',
   hasMap: 'https://maps.app.goo.gl/R1x3223ehDxtvvtk8?g_st=iwb',
 };
 

@@ -1,9 +1,9 @@
 export const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'Menu', href: '#menu' },
-  { label: 'Deals', href: '#deals' },
-  { label: 'About', href: '#about' },
-  { label: 'Visit Us', href: '#visit' },
+  { label: 'Menu', href: '/menu' },
+  { label: 'Deals', href: '/#deals' },
+  { label: 'About', href: '/#about' },
+  { label: 'Visit Us', href: '/#visit' },
 ] as const;
 
 export const menuCategories = [

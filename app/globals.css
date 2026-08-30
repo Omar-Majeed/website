@@ -125,7 +125,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   transition: transform 180ms ease;
 }
 .desktop-nav a:hover::after,
-.desktop-nav a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+.desktop-nav a:focus-visible::after,
+.desktop-nav a.is-active::after { transform: scaleX(1); transform-origin: left; }
 
 .mobile-menu-button,
 .mobile-menu { display: none; }
